@@ -44,6 +44,22 @@ After installation, the skill is auto-discoverable. Invoke it explicitly:
 
 安装后 Claude Code 会自动发现。可以显式调用 `/seven-habits-coding`，也可以直接描述场景（例如"审一下我现在的 AI 协作流程"），Claude 会自动识别并调用。
 
+### Codex CLI (personal skill)
+
+```bash
+mkdir -p ~/.agents/skills
+git clone https://github.com/xiaot945/seven-habits-coding ~/.agents/skills/seven-habits-coding
+```
+
+Codex auto-discovers skills under `~/.agents/skills/`. Activate via `activate_skill` or describe the scenario directly, same as with Claude Code.
+
+Codex 会自动扫描 `~/.agents/skills/` 下的 skill。可通过 `activate_skill` 激活，也可直接描述场景由 Codex 自行识别。
+
+> **Note on tool names / 关于工具名:**
+> The "habit → skill/tool" cheatsheet inside [`SKILL.md`](./SKILL.md) is written in Claude Code vocabulary (`TodoWrite`, `EnterPlanMode`, `superpowers:*`, `adversarial-review`, etc.). The **principles are platform-agnostic**; on Codex, substitute your equivalents (Codex's planning, todo, subagent, and review tools). The mapping table itself — symptom → which habit is failing — works identically across harnesses.
+>
+> SKILL.md 内的"习惯 → 工具"速查表用的是 Claude Code 的工具命名。**理念跨平台通用**；在 Codex 上请把工具名替换成 Codex 的对应工具（计划、todo、子 agent、review 等）。诊断表（症状 → 缺哪个习惯）跨 harness 通用。
+
 ### Manual
 
 Copy `SKILL.md` to any agent harness that supports the [agent skills format](https://agentskills.io/specification).
